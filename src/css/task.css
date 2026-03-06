@@ -1,0 +1,22 @@
+.task {
+    display: flex;
+    align-items: center;
+    padding:10px;
+    gap: 10px;
+}
+
+.task:not(:last-child) {
+    border-bottom: 1px solid #d4d4d4;
+
+}
+
+.task >.title{
+    flex: 1;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: left;
+}
+.task .title.checked{
+    text-decoration: line-through;
+    color: #777;
+}
