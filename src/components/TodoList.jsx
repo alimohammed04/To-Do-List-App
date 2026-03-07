@@ -1,7 +1,7 @@
 import Container from "@mui/material/Container";
 import { Typography } from "@mui/material";
 import "../css/TodoList.css";
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer, useState, useMemo } from "react";
 import ToDoListReducer from "../reducer/ToDoListReducer";
 //import custom component
 import TodoTask from "./TodoTask";
@@ -13,14 +13,17 @@ import { TaskContext, TaskDispatchContext } from "../contexts/ToDoContext";
 export default function TodoList() {
   const [filter, setFilter] = useState("All"); //All Active Completed
   const [toDoList, dispatch] = useReducer(ToDoListReducer, []);
-  let listItem = displayTasksWithFilter(toDoList, filter);
+  let listItem = useMemo(
+    () => displayTasksWithFilter(toDoList, filter),
+    [toDoList, filter],
+  );
 
   useEffect(() => {
     dispatch({
       type: "addFromLocalStorage",
       list: localStorage.getItem("Tasks"),
     });
-  },[]);
+  }, []);
   return (
     <TaskContext value={toDoList}>
       <TaskDispatchContext value={dispatch}>
